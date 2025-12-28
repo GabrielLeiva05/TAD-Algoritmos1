@@ -1,0 +1,158 @@
+EJERCICIO 1
+
+a)
+
+def search(array, element):		# 3 OE
+    for i in range(len(array)):		# 2 OE + n OE
+        if array[i] == element:		# 3n OE
+            return i			# si cumple la condición, 2 OE
+    return None			# si no cumple la condición, 2 OE
+
+Entonces,
+T(n) = 3 + 2 + n + 3n + 2 + 2
+T(n) = 4n + 9
+
+b) 
+
+def insert(array, element, position):			# 4 OE
+    if position >= len(array): 				# 3 OE
+        print(len(array))				# si la condicion es verdadera , 2 OE
+        return None					# 2 OE
+    else:						
+        valor_siguiente = array[position]			# si la condicion es falsa, 2 OE
+        array[position] = element			# 2 OE
+        valor_temporal = 0				# 2 OE
+        for i in range(position+1, len(array)):		# 3 OE + n OE
+            valor_temporal = array[i]			# 3 OE
+            array[i] = valor_siguiente			# 3 OE
+            valor_siguiente = valor_temporal		# 3 OE
+        if array[position] == element:			# 3 OE
+            print(array)					# 2 OE
+            return position				# 2 OE
+        else:
+            return None					# 2 OE
+
+Entonces, tenemos dos posibilidades:
+Que la primera condición sea verdadera entonces:
+T(n) = 4 + 3 + 2 + 2
+T(n) = 11
+
+Que la primera condición sea falsa:
+T(n) = 4 + 3 + 2 + 2 + 2 + 3 + n + 3 + 3 + 3 + 3 + 2
+T(n) = n + 30
+
+c)
+
+def delete(array, element):				# 3 OE
+    posicion_elemento = -1				# 2 OE
+    for i in range(len(array)):				# 2 OE + n OE
+        if array[i] == element:				# 3n OE
+            posicion_elemento = i				# si es verdadera la comparación, 2 OE
+    if posicion_elemento == -1:			# 2 OE
+        return None					# si es verdadera, 2 OE
+    for j in range(posicion_elemento, len(array)-1):	# 3 OE + n OE
+        array[j] = array[j+1]				# 3 OE
+    array[(len(array)-1)] = None			# 2 OE
+    print(array)					# 2 OE
+    return posicion_elemento				# 2 OE
+
+Entonces, 
+T(n) = 3 + 2 + 2 + n + 3n + 2 + 3 + n + 3 + 3 + 2 + 2 + 2
+T(n) = 5n + 24
+
+d)
+
+def length(array):			# 2 OE
+    contador = 0			# 2 OE
+    for i in range(len(array)):		# 3 OE + n OE
+        if array[i] != None:		# 2n OE
+            contador +=1		# si es verdadera la condicion, 3 OE
+    return contador			# 2 OE
+
+T(n) = 2 + 2 + 3 + n + 2n + 3 + 2
+T(n) = 3n + 12
+
+EJERCICIO 2
+
+a) Sabemos que T(n) = 4n + 9, entonces O(f) es:
+O(n)
+
+b) Sabemos que tenemos dos posibilidades:
+Que la primera condición sea verdadera entonces:
+T(n) = 4 + 3 + 2 + 2
+T(n) = 11
+
+Para esta posibilidad, O(f) es:
+O(1)
+
+Que la primera condición sea falsa:
+T(n) = 4 + 3 + 2 + 2 + 2 + 3 + n + 3 + 3 + 3 + 3 + 2
+T(n) = n + 30
+
+Para esta segunda posibilidad, O(f) es:
+O(n)
+
+c) Sabemos que T(n) = 5n + 24, entonces O(f) es:
+O(n)
+
+d) Sabemos que T(n) = 3n + 12, entonces O(f) es:
+O(n)
+
+EJERCICIO 3
+
+CÓDIGO 1
+
+if a>b:				# 3 OE
+	c=a+b			#si es verdadera, 5 OE
+else:
+	for d in range(1,10):	# si es falsa, 3 OE + 9 OE
+		c=a+b*d		# 7x9 OE
+
+Tenemos dos posibilidades, que la primera condición sea verdadera:
+T(n) = 3 + 5 
+T(n) = 8
+
+Entonces, O(f) es: O(1)
+
+La segunda posibilidad es que la primera condición sea falsa:
+T(n) = 3 + 3 + 9 + 63
+T(n) = 78
+
+Entonces, O(f) es: O(1)
+
+CÓDIGO 2
+
+a=1		# 2 OE
+while a<n:	# 3 OE + n OE
+	a=a+1	# 3 OE
+
+T(n) = 2 + 3 + n + 3
+T(n) = n + 8
+
+Entonces, O(f) = O(n)
+
+CÓDIGO 3
+
+for i in range(1,n):			#3 OE + (n-1) OE
+	j=0			# 2 OE
+	while j<i:			# 3 OE + n OE
+		a=a*(1+j)		# 5 OE
+		j=j+1		# 3 OE
+
+T(n) = 3 + 2 + 3 + 5 + 3 + (n-1)n 
+T(n) = n^2 - n + 16
+
+Entonces, O(f) es: O(n^2)
+
+CÓDIGO 4
+
+for a in range(1,n):			# 3 OE + (n-1) OE
+	for b in range(a,n):		# 3 OE + (n-1) OE
+		if L[a]==L[b]:	# 3n^2 OE
+		delete(L,L[b])	# si en el peor de los casos la condición
+				  siempre es verdadera, (3n)3n^2 OE
+
+T(n) = (n-1)(n-1) + 3 + 3 + 9n^3
+T(n) = 9n^3 + n^2 - 2n +7
+
+Entonces, O(f) es: O(n^3)

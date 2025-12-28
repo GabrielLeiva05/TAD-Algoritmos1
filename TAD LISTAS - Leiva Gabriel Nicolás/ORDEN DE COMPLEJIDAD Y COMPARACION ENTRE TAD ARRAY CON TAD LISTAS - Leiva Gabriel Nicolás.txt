@@ -1,0 +1,9 @@
+ORDEN DE COMPLEJIDAD----------------LISTAS----------------ARRAYS
+
+	O(f): add			O(1)		-
+	O(f): search		O(n)		O(n)
+	O(f): insert		O(n)		O(n)
+	O(f): delete		O(n)		O(n)
+	O(f): length		O(n)		O(n)
+	O(f): access		O(n)		-
+	O(f): update		O(n)		-
